@@ -78,9 +78,9 @@ export const publications: Publication[] = [
   {
     id: 'lv2026linguaarray',
     year: 2026,
-    venueShort: 'arXiv 2026',
-    venueFull: 'arXiv preprint arXiv:2610.39435',
-    venueType: 'preprint',
+    venueShort: 'NeurIPS 2026',
+    venueFull: 'Advances in Neural Information Processing Systems (NeurIPS)',
+    venueType: 'conference',
     title: 'Verifiable LLM-Guided Focal SMT Solving for Quantified Arrays',
     authors: [
       'Kunhang Lv',
@@ -93,11 +93,11 @@ export const publications: Publication[] = [
     categories: ['smt', 'neuro-symbolic'],
     tldr: 'Introduces LinguaArray, a solver-verifiable framework where an LLM proposes a compact Semantic Focus Set for quantified array formulas while a conventional SMT solver certifies every result, increasing solved SMT-LIB instances by 105%–397%.',
     arxiv: 'https://arxiv.org/abs/2610.39435',
-    bibtex: `@article{lv2026linguaarray,
-  author  = {Kunhang Lv and Rui Han and Fuqi Jia and Yuhang Dong and Feifei Ma and Jian Zhang},
-  title   = {Verifiable LLM-Guided Focal SMT Solving for Quantified Arrays},
-  journal = {arXiv preprint arXiv:2610.39435},
-  year    = {2026}
+    bibtex: `@inproceedings{lv2026linguaarray,
+  author    = {Kunhang Lv and Rui Han and Fuqi Jia and Yuhang Dong and Feifei Ma and Jian Zhang},
+  title     = {Verifiable LLM-Guided Focal SMT Solving for Quantified Arrays},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
 }`,
   },
   {

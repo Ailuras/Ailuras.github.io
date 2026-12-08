@@ -81,7 +81,7 @@ export const profile = {
 
   bioParagraphs: [
     'I am a researcher at the <strong>Key Laboratory of System Software (CAS)</strong>, <strong>Institute of Software, Chinese Academy of Sciences (ISCAS)</strong>, and the <strong>Hangzhou Institute for Advanced Study, University of Chinese Academy of Sciences (UCAS)</strong>, working closely with <a href="https://lcs.ios.ac.cn/~zj/" target="_blank" rel="noopener noreferrer">Prof. Jian Zhang</a> and <a href="https://people.ucas.edu.cn/~mafeifei" target="_blank" rel="noopener noreferrer">Prof. Feifei Ma</a>.',
-    'My research focuses on <strong>automated reasoning</strong>, <strong>Satisfiability Modulo Theories (SMT)</strong>, and <strong>constraint satisfaction</strong>, bridging formal decision procedures, local search, and large language models to tackle challenging arithmetic, string, probabilistic, and software verification problems. My work has been published at top software engineering and AI venues including <strong>ISSTA</strong>, <strong>ASE</strong>, <strong>AAAI</strong>, <strong>EMNLP</strong>, and <strong>FCS</strong>, and received an <strong>ACM SIGSOFT Distinguished Paper Award</strong> at ISSTA 2023.',
+    'My research focuses on <strong>automated reasoning</strong>, <strong>Satisfiability Modulo Theories (SMT)</strong>, and <strong>constraint satisfaction</strong>, bridging formal decision procedures, local search, and large language models to tackle challenging arithmetic, string, probabilistic, and software verification problems. My work has been published at top software engineering and AI venues including <strong>ISSTA</strong>, <strong>ASE</strong>, <strong>NeurIPS</strong>, <strong>AAAI</strong>, <strong>EMNLP</strong>, and <strong>FCS</strong>, and received an <strong>ACM SIGSOFT Distinguished Paper Award</strong> at ISSTA 2023.',
   ],
 
   socialLinks: [
@@ -92,12 +92,12 @@ export const profile = {
   venuesMarquee: [
     'ISSTA',
     'ASE',
+    'NeurIPS',
     'AAAI',
     'EMNLP',
     'FCS',
     'PRICAI',
     'PACMSE',
-    'SMT',
   ],
 
   highlights: [
@@ -108,8 +108,8 @@ export const profile = {
       year: '2023',
     },
     {
-      title: '12 Research Papers',
-      subtitle: 'ISSTA · ASE · AAAI · EMNLP · FCS · PRICAI · arXiv',
+      title: '12 Peer-Reviewed Publications',
+      subtitle: 'ISSTA · ASE · NeurIPS · AAAI · EMNLP · FCS · PRICAI',
       detail: 'Including first-author papers at AAAI 2027, ISSTA 2026 & FCS 2026 and co-first-author paper at ASE 2023.',
       year: '2023–2027',
     },
