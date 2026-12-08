@@ -109,7 +109,7 @@ export const profile = {
     },
     {
       title: '12 Peer-Reviewed Publications',
-      subtitle: 'ISSTA · ASE · NeurIPS · AAAI · EMNLP · FCS · PRICAI',
+      subtitle: '9 CCF-A · ISSTA · ASE · NeurIPS · AAAI · EMNLP · FCS',
       detail: 'Including first-author papers at AAAI 2027, ISSTA 2026 & FCS 2026 and co-first-author paper at ASE 2023.',
       year: '2023–2027',
     },

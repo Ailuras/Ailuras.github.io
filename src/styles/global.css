@@ -855,6 +855,52 @@ strong {
   border-color: rgba(109, 40, 217, 0.24);
 }
 
+.ccf-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.17rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.ccf-badge.ccf-a {
+  background: rgba(194, 65, 12, 0.1);
+  color: #c2410c;
+  border-color: rgba(194, 65, 12, 0.28);
+}
+
+.ccf-badge.ccf-b {
+  background: rgba(3, 105, 161, 0.1);
+  color: #0369a1;
+  border-color: rgba(3, 105, 161, 0.26);
+}
+
+.ccf-badge.ccf-c {
+  background: rgba(21, 128, 61, 0.09);
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.24);
+}
+
+[data-theme='dark'] .ccf-badge.ccf-a {
+  background: rgba(251, 146, 60, 0.14);
+  color: #fb923c;
+  border-color: rgba(251, 146, 60, 0.34);
+}
+
+[data-theme='dark'] .ccf-badge.ccf-b {
+  background: rgba(56, 189, 248, 0.13);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+[data-theme='dark'] .ccf-badge.ccf-c {
+  background: rgba(74, 222, 128, 0.12);
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.3);
+}
+
 .role-badge {
   font-family: var(--font-mono);
   font-size: 0.7rem;

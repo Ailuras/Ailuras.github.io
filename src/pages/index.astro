@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
 import { publications } from '../data/publications';
 
+const ccfACount = publications.filter((p) => p.ccf === 'A').length;
 const firstAuthorCount = publications.filter((p) => p.role === 'first' || p.role === 'co-first').length;
 const smtCount = publications.filter((p) => p.categories.includes('smt')).length;
 const nsCount = publications.filter((p) => p.categories.includes('neuro-symbolic')).length;
@@ -217,6 +218,9 @@ const navItems = [
               <button type="button" class="filter-btn active" data-filter="all">
                 All ({publications.length})
               </button>
+              <button type="button" class="filter-btn" data-filter="ccf-a">
+                CCF-A ({ccfACount})
+              </button>
               <button type="button" class="filter-btn" data-filter="lead">
                 First / Co-First ({firstAuthorCount})
               </button>
@@ -237,6 +241,7 @@ const navItems = [
             {publications.map((pub) => {
               const filterTokens = [
                 'all',
+                `ccf-${pub.ccf.toLowerCase()}`,
                 ...(pub.role === 'first' || pub.role === 'co-first' ? ['lead'] : []),
                 ...pub.categories,
                 ...(pub.categories.includes('csp') || pub.categories.includes('analysis')
@@ -251,6 +256,7 @@ const navItems = [
                       <span class={`venue-badge ${pub.venueType === 'journal' ? 'journal' : pub.venueType === 'preprint' ? 'preprint' : ''}`}>
                         {pub.venueShort}
                       </span>
+                      <span class={`ccf-badge ccf-${pub.ccf.toLowerCase()}`}>CCF-{pub.ccf}</span>
                       {pub.role === 'first' && <span class="role-badge">First Author</span>}
                       {pub.role === 'co-first' && <span class="role-badge">Co-First Author</span>}
                       {pub.award && <span class="award-badge">&#9733; {pub.award}</span>}
