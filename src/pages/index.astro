@@ -1,0 +1,543 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+import { publications } from '../data/publications';
+
+const firstAuthorCount = publications.filter((p) => p.role === 'first' || p.role === 'co-first').length;
+const smtCount = publications.filter((p) => p.categories.includes('smt')).length;
+const nsCount = publications.filter((p) => p.categories.includes('neuro-symbolic')).length;
+const cspAnalysisCount = publications.filter(
+  (p) => p.categories.includes('csp') || p.categories.includes('analysis')
+).length;
+
+const navItems = [
+  { href: '#about', label: 'About' },
+  { href: '#news', label: 'News' },
+  { href: '#research', label: 'Research' },
+  { href: '#publications', label: 'Publications' },
+  { href: '#projects', label: 'Open Source' },
+  { href: '#education', label: 'Education' },
+];
+---
+
+<BaseLayout title={profile.siteTitle} description={profile.siteDescription}>
+  <!-- Mobile Sticky Bar -->
+  <header class="mobile-bar">
+    <div class="mobile-brand">
+      <img src={profile.avatar} alt={profile.name} />
+      <span>{profile.name}</span>
+    </div>
+    <div class="mobile-actions">
+      <button type="button" class="theme-toggle js-theme-toggle" style="margin:0" aria-label="Toggle color theme">
+        <span class="js-theme-icon" aria-hidden="true">&#9790;</span>
+        <span class="js-theme-label">Theme</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page">
+    <!-- Left Sticky Sidebar -->
+    <aside class="sidebar">
+      <div class="s-profile">
+        <img src={profile.avatar} alt={profile.name} class="s-avatar" width="108" height="108" />
+        <h1 class="s-name">
+          {profile.name}<span class="s-cn">{profile.chineseName}</span>
+        </h1>
+        <p class="s-role">
+          {profile.roleLines.map((line, idx) => (
+            <>
+              {line}
+              {idx < profile.roleLines.length - 1 && <br />}
+            </>
+          ))}
+        </p>
+        <button type="button" class="theme-toggle js-theme-toggle" aria-label="Toggle color theme">
+          <span class="js-theme-icon" aria-hidden="true">&#9790;</span>
+          <span class="js-theme-label">Light</span>
+        </button>
+      </div>
+
+      <div class="s-divider"></div>
+
+      <nav aria-label="Primary navigation">
+        <ul class="s-nav">
+          {navItems.map((item, idx) => (
+            <li>
+              <a href={item.href} class={idx === 0 ? 'active' : ''}>{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="s-footer">
+        <button
+          type="button"
+          class="s-email-btn"
+          id="copyEmailBtn"
+          data-email={profile.email}
+          title="Click to copy email address"
+        >
+          <span aria-hidden="true">&#9993;</span>
+          <span id="copyEmailLabel">{profile.emailDisplay}</span>
+        </button>
+
+        <div class="s-links">
+          {profile.socialLinks.map((link) => (
+            <a href={link.href} target="_blank" rel="noopener noreferrer" class="s-link">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Content -->
+    <main class="main">
+      <!-- Hero Vision -->
+      <section class="hero" id="about">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-eyebrow">{profile.hero.eyebrow}</div>
+          <h2 class="hero-title">
+            {profile.hero.headlineParts.map((part) =>
+              part.highlight ? <span class="hl">{part.text}</span> : part.text
+            )}
+          </h2>
+          <div class="hero-tags">
+            {profile.hero.tags.map((tag) => (
+              <span class="hero-tag">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Venue Marquee -->
+      <div class="marquee-wrap" aria-label="Publication venues">
+        <div class="marquee-track">
+          {[0, 1, 2, 3].map(() =>
+            profile.venuesMarquee.map((venue) => (
+              <>
+                <span>{venue}</span>
+                <span class="mq-dot" aria-hidden="true">&bull;</span>
+              </>
+            ))
+          )}
+        </div>
+      </div>
+
+      <!-- About & Highlights -->
+      <section class="sec reveal is-visible" aria-label="Biography">
+        <div class="container">
+          {profile.bioParagraphs.map((paragraph) => (
+            <p class="bio-text" set:html={paragraph} />
+          ))}
+
+          <div class="highlights-grid">
+            {profile.highlights.map((item, idx) => (
+              <div class={`hl-card ${idx === 0 ? 'is-award' : ''}`}>
+                <div class="hl-card-top">
+                  <div class="hl-card-title">{item.title}</div>
+                  <span class="hl-year">{item.year}</span>
+                </div>
+                <div class="hl-sub">{item.subtitle}</div>
+                <div class="hl-detail">{item.detail}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- News -->
+      <section class="sec alt reveal" id="news">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-bar"></div>
+            <h2 class="sec-title">News</h2>
+          </div>
+          <div class="news-list">
+            {profile.news.map((item) => (
+              <div class="news-item">
+                <div class="news-date">{item.date}</div>
+                <div>
+                  {item.badge && (
+                    <span class={`news-badge ${item.badge === 'Award' ? 'award' : ''}`}>{item.badge}</span>
+                  )}
+                  <span set:html={item.html} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Research Topics -->
+      <section class="sec reveal" id="research">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-bar"></div>
+            <h2 class="sec-title">Research Topics</h2>
+          </div>
+          <div class="topics-grid">
+            {profile.researchTopics.map((topic) => (
+              <article class="topic-card" data-accent={topic.accent}>
+                <div class="topic-top">
+                  <span class="topic-num">TOPIC {topic.number}</span>
+                  <button
+                    type="button"
+                    class="topic-filter-link js-jump-filter"
+                    data-filter={topic.filterKey === 'csp' || topic.filterKey === 'analysis' ? 'csp-analysis' : topic.filterKey}
+                  >
+                    Filter papers &rarr;
+                  </button>
+                </div>
+                <h3 class="topic-title">{topic.title}</h3>
+                <p class="topic-desc">{topic.summary}</p>
+                <div class="topic-tags">
+                  {topic.tags.map((tag) => (
+                    <span class="chip">{tag}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section class="sec alt reveal" id="publications">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-bar"></div>
+            <h2 class="sec-title">Publications</h2>
+            <span class="sec-count" id="pubCountBadge">{publications.length}</span>
+          </div>
+
+          <div class="pub-toolbar">
+            <div class="filter-tabs" role="tablist" aria-label="Filter publications">
+              <button type="button" class="filter-btn active" data-filter="all">
+                All ({publications.length})
+              </button>
+              <button type="button" class="filter-btn" data-filter="lead">
+                First / Co-First ({firstAuthorCount})
+              </button>
+              <button type="button" class="filter-btn" data-filter="smt">
+                SMT &amp; Strings ({smtCount})
+              </button>
+              <button type="button" class="filter-btn" data-filter="neuro-symbolic">
+                Neuro-Symbolic ({nsCount})
+              </button>
+              <button type="button" class="filter-btn" data-filter="csp-analysis">
+                CSP &amp; Analysis ({cspAnalysisCount})
+              </button>
+            </div>
+            <div class="pub-note">&dagger; equal contribution &middot; * corresponding author</div>
+          </div>
+
+          <div class="pub-list">
+            {publications.map((pub) => {
+              const filterTokens = [
+                'all',
+                ...(pub.role === 'first' || pub.role === 'co-first' ? ['lead'] : []),
+                ...pub.categories,
+                ...(pub.categories.includes('csp') || pub.categories.includes('analysis')
+                  ? ['csp-analysis']
+                  : []),
+              ].join(' ');
+
+              return (
+                <article class="pub-card" data-filters={filterTokens}>
+                  <div class="pub-top">
+                    <div class="pub-meta">
+                      <span class={`venue-badge ${pub.venueType === 'journal' ? 'journal' : pub.venueType === 'preprint' ? 'preprint' : ''}`}>
+                        {pub.venueShort}
+                      </span>
+                      {pub.role === 'first' && <span class="role-badge">First Author</span>}
+                      {pub.role === 'co-first' && <span class="role-badge">Co-First Author</span>}
+                      {pub.award && <span class="award-badge">&#9733; {pub.award}</span>}
+                    </div>
+
+                    <div class="pub-actions">
+                      {pub.doi && (
+                        <a href={pub.doi} target="_blank" rel="noopener noreferrer" class="action-pill">
+                          DOI / Paper
+                        </a>
+                      )}
+                      {pub.arxiv && (
+                        <a href={pub.arxiv} target="_blank" rel="noopener noreferrer" class="action-pill">
+                          arXiv
+                        </a>
+                      )}
+                      {pub.code && (
+                        <a href={pub.code} target="_blank" rel="noopener noreferrer" class="action-pill">
+                          Code
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        class="action-pill js-bib-toggle"
+                        data-target={`bib-${pub.id}`}
+                        aria-expanded="false"
+                      >
+                        BibTeX
+                      </button>
+                    </div>
+                  </div>
+
+                  <h3 class="pub-title">{pub.title}</h3>
+
+                  <p class="pub-authors">
+                    {pub.authors.map((author, idx) => {
+                      const isMe = author.startsWith('Rui Han');
+                      return (
+                        <>
+                          {isMe ? <span class="me">{author}</span> : author}
+                          {idx < pub.authors.length - 1 ? ', ' : ''}
+                        </>
+                      );
+                    })}
+                  </p>
+
+                  <p class="pub-venue-full">{pub.venueFull}, {pub.year}</p>
+
+                  <div class="bib-box" id={`bib-${pub.id}`} hidden>
+                    <div class="bib-box-head">
+                      <span>BibTeX</span>
+                      <button type="button" class="bib-copy-btn js-bib-copy">Copy</button>
+                    </div>
+                    <pre><code>{pub.bibtex}</code></pre>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <!-- Open Source Projects -->
+      <section class="sec reveal" id="projects">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-bar"></div>
+            <h2 class="sec-title">Open-Source Solvers &amp; Artifacts</h2>
+          </div>
+          <div class="projects-grid">
+            {profile.projects.map((proj) => (
+              <a
+                href={proj.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="proj-card"
+              >
+                <div class="proj-head">
+                  <span class="proj-name">{proj.name}</span>
+                  <span class="proj-lang">{proj.language}</span>
+                </div>
+                <p class="proj-desc">{proj.description}</p>
+                <div class="proj-foot">
+                  <span>{proj.venue}</span>
+                  <span>GitHub &rarr;</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="sec alt reveal" id="education">
+        <div class="container">
+          <div class="sec-head">
+            <div class="sec-bar"></div>
+            <h2 class="sec-title">Education &amp; Affiliation</h2>
+          </div>
+          <div class="timeline">
+            {profile.education.map((edu) => (
+              <div class="tl-item">
+                <div class="tl-period">{edu.period}</div>
+                <div class="tl-degree">{edu.degree}</div>
+                <div class="tl-inst">{edu.institution}</div>
+                <div class="tl-detail">{edu.detail}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <span>&copy; {new Date().getFullYear()} {profile.name} ({profile.chineseName})</span>
+        <span>Built with Astro &middot; Hosted on GitHub Pages</span>
+      </footer>
+    </main>
+  </div>
+
+  <script is:inline>
+    (function () {
+      // 1. Theme Toggle
+      var html = document.documentElement;
+      function syncThemeUI() {
+        var isDark = html.getAttribute('data-theme') === 'dark';
+        document.querySelectorAll('.js-theme-icon').forEach(function (el) {
+          el.innerHTML = isDark ? '&#9728;' : '&#9790;';
+        });
+        document.querySelectorAll('.js-theme-label').forEach(function (el) {
+          el.textContent = isDark ? 'Dark' : 'Light';
+        });
+      }
+      syncThemeUI();
+
+      document.querySelectorAll('.js-theme-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          html.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          syncThemeUI();
+        });
+      });
+
+      // 2. Copy Email
+      var emailBtn = document.getElementById('copyEmailBtn');
+      var emailLabel = document.getElementById('copyEmailLabel');
+      if (emailBtn && emailLabel) {
+        var origText = emailLabel.textContent;
+        emailBtn.addEventListener('click', function () {
+          var addr = emailBtn.getAttribute('data-email') || '';
+          if (navigator.clipboard && addr) {
+            navigator.clipboard.writeText(addr).then(function () {
+              emailLabel.textContent = 'Copied: ' + addr;
+              setTimeout(function () {
+                emailLabel.textContent = origText;
+              }, 1800);
+            });
+          }
+        });
+      }
+
+      // 3. Publication Filter Tabs + Topic Quick Jump
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var pubCards = document.querySelectorAll('.pub-card');
+      var pubCountBadge = document.getElementById('pubCountBadge');
+      var totalPubs = pubCards.length;
+      function applyFilter(key) {
+        var visibleCount = 0;
+        filterBtns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-filter') === key);
+        });
+        pubCards.forEach(function (card) {
+          var tokens = (card.getAttribute('data-filters') || '').split(/\s+/);
+          var hide = key !== 'all' && tokens.indexOf(key) === -1;
+          card.hidden = hide;
+          if (!hide) visibleCount++;
+        });
+        if (pubCountBadge) {
+          pubCountBadge.textContent = key === 'all' ? String(totalPubs) : visibleCount + ' / ' + totalPubs;
+        }
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-filter') || 'all');
+        });
+      });
+
+      document.querySelectorAll('.js-jump-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetFilter = btn.getAttribute('data-filter') || 'all';
+          applyFilter(targetFilter);
+          var pubSec = document.getElementById('publications');
+          if (pubSec) pubSec.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // 4. BibTeX Toggle & Copy
+      document.querySelectorAll('.js-bib-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.getAttribute('data-target');
+          var box = id ? document.getElementById(id) : null;
+          if (!box) return;
+          var willShow = box.hidden;
+          box.hidden = !willShow;
+          btn.setAttribute('aria-expanded', String(willShow));
+        });
+      });
+
+      document.querySelectorAll('.js-bib-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var box = btn.closest('.bib-box');
+          var pre = box ? box.querySelector('pre') : null;
+          if (!pre || !navigator.clipboard) return;
+          navigator.clipboard.writeText(pre.textContent || '').then(function () {
+            btn.textContent = 'Copied!';
+            setTimeout(function () {
+              btn.textContent = 'Copy';
+            }, 1500);
+          });
+        });
+      });
+
+      // 5. Scroll Reveal (threshold: 0 so tall sections & instant hash jumps never stay hidden)
+      var reveals = document.querySelectorAll('.reveal');
+      function revealAllInOrAboveViewport() {
+        var vh = window.innerHeight || 900;
+        reveals.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.top < vh + 120) el.classList.add('is-visible');
+        });
+      }
+      if ('IntersectionObserver' in window) {
+        var revealObs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                revealObs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0, rootMargin: '120px 0px' }
+        );
+        reveals.forEach(function (el) {
+          revealObs.observe(el);
+        });
+        revealAllInOrAboveViewport();
+        window.addEventListener('hashchange', function () {
+          setTimeout(revealAllInOrAboveViewport, 50);
+        });
+      } else {
+        reveals.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
+      }
+
+      // 6. Sidebar Scroll-Spy
+      var navLinks = document.querySelectorAll('.s-nav a');
+      var sectionIds = ['about', 'news', 'research', 'publications', 'projects', 'education'];
+      var sections = sectionIds
+        .map(function (id) {
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && sections.length) {
+        var spyObs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                var id = entry.target.getAttribute('id');
+                navLinks.forEach(function (link) {
+                  link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-25% 0px -60% 0px' }
+        );
+        sections.forEach(function (sec) {
+          spyObs.observe(sec);
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
