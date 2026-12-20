@@ -1,3 +1,5 @@
+export type PubCategory = 'smt' | 'neuro-symbolic' | 'csp' | 'analysis';
+
 export interface Publication {
   id: string;
   year: number;
@@ -9,7 +11,8 @@ export interface Publication {
   authors: string[];
   role?: 'first' | 'co-first';
   award?: string;
-  categories: ('smt' | 'neuro-symbolic' | 'csp' | 'analysis')[];
+  primaryCategory: PubCategory;
+  categories: PubCategory[];
   tldr: string;
   doi?: string;
   arxiv?: string;
@@ -35,8 +38,10 @@ export const publications: Publication[] = [
       'Jian Zhang',
     ],
     role: 'first',
+    primaryCategory: 'smt',
     categories: ['smt'],
     tldr: 'An SMT string solver extension built on Z3-Noodler performing joint semantic reasoning across active string transformations inside DPLL(T), combining guarded summaries, path-level homomorphism equalities, bounded SAT witness search, and factor-flow UNSAT refutation (solving 2,455/2,854 benchmarks, 86.0%).',
+    arxiv: 'https://arxiv.org/abs/2612.09621',
     code: 'https://github.com/Ailuras/TranSMT',
     bibtex: `@inproceedings{Han2027TranSMT,
   author    = {Han, Rui and Li, Jiangnan and Wang, Ziheng and Jia, Fuqi and Ma, Feifei and Zhang, Jian},
@@ -63,6 +68,7 @@ export const publications: Publication[] = [
       'Jian Zhang',
     ],
     role: 'first',
+    primaryCategory: 'smt',
     categories: ['smt', 'analysis'],
     tldr: 'An SMT-LIB-compliant encoding using structural relaxation and position-aware constraints for string split operations; solves 157/168 real-world benchmarks and uncovers 12 bugs in mainstream string solvers.',
     doi: 'https://doi.org/10.1145/3832221',
@@ -94,9 +100,11 @@ export const publications: Publication[] = [
       'Feifei Ma',
       'Jian Zhang',
     ],
+    primaryCategory: 'neuro-symbolic',
     categories: ['smt', 'neuro-symbolic'],
     tldr: 'Introduces LinguaArray, a solver-verifiable framework where an LLM proposes a compact Semantic Focus Set for quantified array formulas while a conventional SMT solver certifies every result, increasing solved SMT-LIB instances by 105%–397%.',
     arxiv: 'https://arxiv.org/abs/2610.39435',
+    code: 'https://github.com/kylelv2000/LinguaArray',
     bibtex: `@inproceedings{lv2026linguaarray,
   author    = {Kunhang Lv and Rui Han and Fuqi Jia and Yuhang Dong and Feifei Ma and Jian Zhang},
   title     = {Verifiable LLM-Guided Focal SMT Solving for Quantified Arrays},
@@ -123,6 +131,7 @@ export const publications: Publication[] = [
       'Jian Zhang',
     ],
     role: 'first',
+    primaryCategory: 'csp',
     categories: ['csp'],
     tldr: 'Graph-based polynomial-time reduction rules combined with a two-step local search, tabu, and restart framework that outperforms complete and heuristic solvers on large-scale alldifferent CSPs.',
     doi: 'https://doi.org/10.1007/s11704-025-41190-x',
@@ -144,6 +153,7 @@ export const publications: Publication[] = [
     ccf: 'A',
     title: 'From Thread to Pool: Modeling and Static Detection of Thread Pool Misuses in Java Programs',
     authors: ['Baoquan Cui', 'Yucheng Qiu', 'Rui Han', 'Hang Gao', 'Jian Zhang*'],
+    primaryCategory: 'analysis',
     categories: ['analysis'],
     tldr: 'Formalizes seven Java ExecutorService management misuse patterns via a resource-management model and implements PoolGuard for static detection of lifecycle and ThreadPoolExecutor configuration defects.',
     doi: 'https://doi.org/10.1145/3832783.3837508',
@@ -173,8 +183,11 @@ export const publications: Publication[] = [
       'Minghao Yin*',
       'Feifei Ma*',
     ],
+    primaryCategory: 'neuro-symbolic',
     categories: ['neuro-symbolic'],
     tldr: 'Combines atomic semantic normalization with declarative symbolic constraint reasoning to resolve hidden geometric relations and curb algebraic complexity growth in automated geometry problem solving.',
+    doi: 'https://aclanthology.org/2026.emnlp-main.1385/',
+    code: 'https://github.com/dongyuhang22/RIGOR',
     bibtex: `@inproceedings{dong2026rigor,
   author    = {Yuhang Dong and Weijie Yu and Ziheng Wang and Kunhang Lv and Rui Han and Fuqi Jia and Minghao Yin and Feifei Ma},
   title     = {RIGOR: Atomic Semantic Normalization and Declarative Constraint Reasoning for Geometry Problem Solving},
@@ -199,9 +212,12 @@ export const publications: Publication[] = [
       'Feifei Ma*',
       'Jian Zhang*',
     ],
+    primaryCategory: 'neuro-symbolic',
     categories: ['smt', 'neuro-symbolic'],
     tldr: 'Leverages mathematical intuition from LLMs to guide quantifier instantiation over uninterpreted functions and mixed nonlinear integer-real arithmetic (QUFNIRA), overcoming syntactic blindness in Z3 and cvc5.',
     doi: 'https://doi.org/10.1609/aaai.v40i17.38445',
+    arxiv: 'https://arxiv.org/abs/2601.04675',
+    code: 'https://github.com/kylelv2000/Aqua-Forte',
     bibtex: `@inproceedings{lv2026llmqsmt,
   author    = {Kunhang Lv and Yuhang Dong and Rui Han and Fuqi Jia and Feifei Ma and Jian Zhang},
   title     = {LLM-Guided Quantified SMT Solving over Uninterpreted Functions},
@@ -229,6 +245,7 @@ export const publications: Publication[] = [
       'Feifei Ma*',
       'Jian Zhang*',
     ],
+    primaryCategory: 'smt',
     categories: ['smt'],
     tldr: 'Introduces a sound and complete algorithm for Optimization Modulo Nonlinear Real Arithmetic (OMT(NRA)), accurately handling irrational, infinitesimal-boundary, and unbounded optima.',
     doi: 'https://doi.org/10.1609/aaai.v39i11.33224',
@@ -260,6 +277,7 @@ export const publications: Publication[] = [
       'Jian Zhang*',
     ],
     role: 'co-first',
+    primaryCategory: 'smt',
     categories: ['smt'],
     tldr: 'Formulates Probabilistic SMT (PSMT) and proposes Prob-MCSAT, integrating probability distributions with conflict-driven model construction to generate plausible, distribution-aware solutions and test inputs.',
     doi: 'https://doi.org/10.1109/ASE56229.2023.00183',
@@ -289,9 +307,11 @@ export const publications: Publication[] = [
       'Jian Zhang*',
     ],
     award: 'ACM SIGSOFT Distinguished Paper Award',
+    primaryCategory: 'smt',
     categories: ['smt'],
     tldr: 'Significantly accelerates bit-blasting for SMT(NIA) formulas through refined bit-width bounding and circuit encoding optimizations.',
     doi: 'https://doi.org/10.1145/3597926.3598034',
+    code: 'https://github.com/fuqi-jia/BLAN',
     bibtex: `@inproceedings{jia2023bitblasting,
   author    = {Fuqi Jia and Rui Han and Pei Huang and Minghao Liu and Feifei Ma and Jian Zhang},
   title     = {Improving Bit-Blasting for Nonlinear Integer Constraints},
@@ -318,9 +338,11 @@ export const publications: Publication[] = [
       'Feifei Ma*',
       'Jian Zhang*',
     ],
+    primaryCategory: 'smt',
     categories: ['smt'],
     tldr: 'A hybrid SMT(NRA) solver combining the speed of gradient-based numerical optimization with the completeness of algebraic CAD solving to accelerate satisfiable nonlinear real arithmetic benchmarks.',
     doi: 'https://doi.org/10.1109/ASE56229.2023.00013',
+    code: 'https://github.com/minghao-liu/NRAgo',
     bibtex: `@inproceedings{liu2023nrago,
   author    = {Minghao Liu and Kunhang Lv and Pei Huang and Rui Han and Fuqi Jia and Yu Zhang and Feifei Ma and Jian Zhang},
   title     = {NRAgo: Solving SMT(NRA) Formulas with Gradient-based Optimization},
@@ -346,9 +368,11 @@ export const publications: Publication[] = [
       'Hantao Zhang',
       'Jian Zhang*',
     ],
+    primaryCategory: 'csp',
     categories: ['csp'],
     tldr: 'Formulates holey Latin square existence problems in propositional logic with a partially ordered symmetry breaking reduction (POHLS), resolving a dozen open combinatorial design problems via SAT solving.',
     doi: 'https://doi.org/10.1007/978-981-99-7022-3_38',
+    code: 'https://github.com/minghao-liu/HLS',
     bibtex: `@inproceedings{liu2023holey,
   author    = {Minghao Liu and Rui Han and Fuqi Jia and Pei Huang and Feifei Ma and Hantao Zhang and Jian Zhang},
   title     = {Investigating the Existence of Holey Latin Squares via Satisfiability Testing},
