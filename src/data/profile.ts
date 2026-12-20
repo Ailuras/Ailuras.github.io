@@ -28,7 +28,6 @@ export interface EducationItem {
 
 export const profile = {
   name: 'Rui Han',
-  chineseName: '韩瑞',
   handle: 'Ailuras',
   avatar: '/images/avatar-github.png',
   heroIllustration: '/images/ailuras-study.jpg',
@@ -36,12 +35,12 @@ export const profile = {
   eyebrow: 'Ph.D. Candidate · ISCAS & UCAS',
   location: 'Beijing / Hangzhou, China',
   email: 'hanrui@ios.ac.cn',
-  siteTitle: 'Rui Han (韩瑞) — Automated Reasoning & SMT Solving',
+  siteTitle: 'Rui Han — Automated Reasoning & SMT Solving',
   siteDescription:
     'Academic homepage of Rui Han (UCAS & ISCAS), researching SMT solving, string & arithmetic theories, neuro-symbolic reasoning, and constraint programming.',
 
   bioParagraphs: [
-    'I am a Ph.D. candidate at <strong>ISCAS</strong> &amp; <strong>UCAS</strong>, advised by <a href="https://lcs.ios.ac.cn/~zj/" target="_blank" rel="noopener noreferrer">Prof. Jian Zhang</a> and <a href="https://people.ucas.edu.cn/~mafeifei" target="_blank" rel="noopener noreferrer">Prof. Feifei Ma</a>. My research focuses on <mark>SMT solving</mark>, <mark>string &amp; arithmetic theories</mark>, and <mark>neuro-symbolic reasoning</mark>, bridging formal decision procedures, local search, and LLMs.',
+    'I am a Ph.D. candidate at <strong>ISCAS</strong> &amp; <strong>UCAS</strong>, advised by <a href="https://lcs.ios.ac.cn/~zj/" target="_blank" rel="noopener noreferrer">Prof. Jian Zhang</a> and <a href="https://people.ucas.edu.cn/~mafeifei" target="_blank" rel="noopener noreferrer">Prof. Feifei Ma</a>. My research centers on <mark>SMT solving algorithms and applications</mark> — designing decision procedures and encodings for string, nonlinear arithmetic, and probabilistic constraints, as well as combining symbolic solvers with local search and LLMs for constraint satisfaction and software analysis.',
   ],
 
   researchTags: [

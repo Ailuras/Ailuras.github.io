@@ -72,8 +72,8 @@ const currentYear = new Date().getFullYear();
     <svg class="doodle d-cloud-left" viewBox="0 0 120 68" fill="none">
       <path
         d="M28 56h64a18 18 0 0 0 3-35.7A25 25 0 0 0 47 16a21 21 0 0 0-37 14 14 14 0 0 0 18 26Z"
-        fill="#fffefb"
-        stroke="#dfd1bc"
+        fill="var(--doodle-fill)"
+        stroke="var(--doodle-stroke)"
         stroke-width="2.2"
         stroke-linejoin="round"
       />
@@ -81,7 +81,7 @@ const currentYear = new Date().getFullYear();
     <svg class="doodle d-plane-left" viewBox="0 0 64 56" fill="none">
       <path
         d="M58 6 8 27l18 7L58 6ZM26 34l4 16 9-10"
-        fill="#fffefb"
+        fill="var(--doodle-fill)"
         stroke="#9bbad8"
         stroke-width="2.2"
         stroke-linecap="round"
@@ -91,8 +91,8 @@ const currentYear = new Date().getFullYear();
     <svg class="doodle d-cloud-right" viewBox="0 0 110 62" fill="none">
       <path
         d="M24 51h60a16 16 0 0 0 3-31.7A22 22 0 0 0 45 14a18 18 0 0 0-31 13 13 13 0 0 0 10 24Z"
-        fill="#fffefb"
-        stroke="#dfd1bc"
+        fill="var(--doodle-fill)"
+        stroke="var(--doodle-stroke)"
         stroke-width="2.2"
         stroke-linejoin="round"
       />
@@ -100,12 +100,12 @@ const currentYear = new Date().getFullYear();
     <span class="doodle d-sparkle-1">✦</span>
     <span class="doodle d-sparkle-2">✦</span>
     <svg class="doodle d-paw-right" viewBox="0 0 48 48" fill="none">
-      <circle cx="14" cy="18" r="4" fill="#d9cab4" />
-      <circle cx="24" cy="13" r="4" fill="#d9cab4" />
-      <circle cx="34" cy="18" r="4" fill="#d9cab4" />
+      <circle cx="14" cy="18" r="4" fill="var(--doodle-paw)" />
+      <circle cx="24" cy="13" r="4" fill="var(--doodle-paw)" />
+      <circle cx="34" cy="18" r="4" fill="var(--doodle-paw)" />
       <path
         d="M15 31c0-5 4-9 9-9s9 4 9 9c0 3.5-3 6-9 6s-9-2.5-9-6Z"
-        fill="#d9cab4"
+        fill="var(--doodle-paw)"
       />
     </svg>
   </div>
@@ -124,10 +124,7 @@ const currentYear = new Date().getFullYear();
           />
         </span>
         <span class="brand-copy">
-          <span class="brand-name">
-            {profile.name}
-            <span class="brand-cn">{profile.chineseName}</span>
-          </span>
+          <span class="brand-name">{profile.name}</span>
           <span class="brand-sub">{profile.tagline}</span>
         </span>
       </a>
@@ -162,6 +159,32 @@ const currentYear = new Date().getFullYear();
             </svg>
           </a>
         ))}
+        <button
+          type="button"
+          class="theme-btn"
+          id="themeToggleBtn"
+          aria-label="Toggle dark mode"
+          title="Switch light / dark theme"
+        >
+          <svg class="ico-moon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path
+              d="M14.3 10.9A5.8 5.8 0 0 1 7.1 3.7a6 6 0 1 0 7.2 7.2Z"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg class="ico-sun" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="3.2" stroke="currentColor" stroke-width="1.8" />
+            <path
+              d="M9 2v1.6M9 14.4V16M2 9h1.6M14.4 9H16M4.05 4.05l1.13 1.13M12.82 12.82l1.13 1.13M13.95 4.05l-1.13 1.13M5.18 12.82l-1.13 1.13"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
       </nav>
     </header>
 
@@ -174,15 +197,7 @@ const currentYear = new Date().getFullYear();
             {profile.eyebrow}
           </div>
 
-          <h1 class="hero-title">
-            <span class="hero-name-line">
-              <span>{profile.name}</span>
-              <span class="hero-cn">{profile.chineseName}</span>
-            </span>
-            <span class="hero-accent-line">
-              <span class="hero-accent">Automated Reasoning &amp; SMT</span>
-            </span>
-          </h1>
+          <h1 class="hero-title">{profile.name}</h1>
 
           <div class="bio-stack">
             {profile.bioParagraphs.map((paragraph) => (
@@ -190,20 +205,23 @@ const currentYear = new Date().getFullYear();
             ))}
           </div>
 
-          <div class="hero-cta-row">
+          <div class="hero-contact">
             <button
               type="button"
-              class="primary-btn"
+              class="email-chip"
               id="copyEmailBtn"
               data-email={profile.email}
               title="Click to copy email address"
             >
               <svg class="btn-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <rect x="2.5" y="4.5" width="15" height="11" rx="2.5" stroke="currentColor" stroke-width="1.8" />
-                <path d="m4 6.5 6 4.5 6-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="2.5" y="4.5" width="15" height="11" rx="2.5" stroke="currentColor" stroke-width="1.7" />
+                <path d="m4 6.5 6 4.5 6-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
               <span id="copyEmailLabel">{profile.email}</span>
-              <span class="btn-spark" aria-hidden="true">✦</span>
+              <svg class="copy-ico" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.4" />
+                <path d="M3.5 10.5H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h6.5a1 1 0 0 1 1 1v.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
             </button>
 
             <span class="location-note">
@@ -218,20 +236,6 @@ const currentYear = new Date().getFullYear();
               {profile.location}
             </span>
           </div>
-
-          <div class="hero-topics" aria-label="Research areas">
-            {profile.researchTags.map((tag) => (
-              <button
-                type="button"
-                class={`topic-pill tone-${tag.tone} js-jump-filter`}
-                data-filter={tag.filterKey}
-                title={`Filter ${tag.label} publications`}
-              >
-                <span class="dot" aria-hidden="true"></span>
-                {tag.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         <div class="hero-right">
@@ -239,11 +243,81 @@ const currentYear = new Date().getFullYear();
             <div class="art-frame">
               <img
                 src={profile.heroIllustration}
-                alt="Hand-drawn illustration of Ailuras the red panda studying automated reasoning diagrams at a cozy desk"
+                alt="Hand-drawn illustration of Ailuras the red panda presenting an automated reasoning whiteboard"
                 width="1152"
                 height="864"
                 loading="eager"
               />
+
+              <!-- Interactive Whiteboard Overlay (Colorful Hand-Drawn Concept Map) -->
+              <div class="board-overlay" aria-label="Research interests map">
+                <!-- Cute corner magnets, doodles & colorful hand-drawn cycle arrows -->
+                <svg class="board-deco" viewBox="0 0 260 156" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                  <!-- Top-left & top-right tiny whiteboard magnets -->
+                  <circle cx="15" cy="14" r="4.8" fill="#f6a8b8" stroke="#4b423d" stroke-width="1.5" />
+                  <circle cx="245" cy="14" r="4.8" fill="#ffe08f" stroke="#4b423d" stroke-width="1.5" />
+                  <!-- Tiny golden sparkle upper-left -->
+                  <path d="M21 48 l2.2 5 5 2.2 -5 2.2 -2.2 5 -2.2 -5 -5 -2.2 5 -2.2z" fill="#f3be5a" stroke="#4b423d" stroke-width="1.1" stroke-linejoin="round" />
+                  <!-- Tiny pastel yellow circle bottom-left -->
+                  <circle cx="22" cy="136" r="5.4" fill="#ffe296" stroke="#4b423d" stroke-width="1.3" />
+                  <!-- Adorable coral heart bottom-right (nod to original whiteboard!) -->
+                  <path
+                    d="M239 140 c-4.2-3.4-8.2-6.5-8.2-10.1 0-2.5 1.9-4.4 4.2-4.4 1.6 0 3.1.9 4 2.2 .9-1.3 2.4-2.2 4-2.2 2.3 0 4.2 1.9 4.2 4.4 0 3.6-4 6.7-8.2 10.1z"
+                    fill="#f2999f"
+                    stroke="#4b423d"
+                    stroke-width="1.35"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Top gold arrow arching gently above Row 1 -->
+                  <path d="M90 56 Q130 42 170 56" stroke="#eab048" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M164 51 l6.5 5 -7 2" stroke="#eab048" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Right coral arrow curving Row 1 -> Row 2 -->
+                  <path d="M215 76 Q234 95 215 114" stroke="#e6828a" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M221 112 l-6.5 2.5 1.5-6.8" stroke="#e6828a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Bottom sky-blue arrow arching gently under Row 2 -->
+                  <path d="M172 134 Q130 147 88 134" stroke="#6aa7de" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M95 139 l-7-5.2 7.5-1.5" stroke="#6aa7de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Left lavender arrow curving Row 2 -> Row 1 -->
+                  <path d="M44 114 Q26 95 45 76" stroke="#a684db" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M39 77 l6.5-2 -1.8 6.8" stroke="#a684db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Subtle center mint/pink cross-links -->
+                  <path d="M95 82 Q130 96 165 110" stroke="#75c095" stroke-width="1.7" stroke-dasharray="3.5 3.5" stroke-linecap="round" opacity="0.85" />
+                  <path d="M165 82 Q130 96 95 110" stroke="#f0a0b5" stroke-width="1.7" stroke-dasharray="3.5 3.5" stroke-linecap="round" opacity="0.8" />
+                </svg>
+
+                <div class="board-title">Automated Reasoning &amp; SMT</div>
+                <div class="board-divider" aria-hidden="true"></div>
+
+                <div class="board-graph">
+                  <div class="board-row">
+                    {profile.researchTags.slice(0, 2).map((tag, idx) => (
+                      <button
+                        type="button"
+                        class={`board-node tone-${tag.tone} tilt-${idx} js-jump-filter`}
+                        data-filter={tag.filterKey}
+                        title={`Filter ${tag.label} publications`}
+                      >
+                        <span class="dot" aria-hidden="true"></span>
+                        <span>{tag.label}</span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div class="board-row">
+                    {profile.researchTags.slice(2, 4).map((tag, idx) => (
+                      <button
+                        type="button"
+                        class={`board-node tone-${tag.tone} tilt-${idx + 2} js-jump-filter`}
+                        data-filter={tag.filterKey}
+                        title={`Filter ${tag.label} publications`}
+                      >
+                        <span class="dot" aria-hidden="true"></span>
+                        <span>{tag.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -336,7 +410,7 @@ const currentYear = new Date().getFullYear();
                 cy="58"
                 r={donutRadius}
                 fill="none"
-                stroke="#f2eadc"
+                stroke="var(--donut-track)"
                 stroke-width="15"
               />
               {donutSlices.map((slice) => (
@@ -549,7 +623,7 @@ const currentYear = new Date().getFullYear();
     <!-- Lightweight Centered Footer -->
     <footer class="footer">
       <p>
-        &copy; {currentYear} {profile.name} ({profile.chineseName}) &middot; ISCAS &amp; UCAS
+        &copy; {currentYear} {profile.name} &middot; ISCAS &amp; UCAS
       </p>
       <p class="footer-links">
         <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -565,6 +639,26 @@ const currentYear = new Date().getFullYear();
 
   <script is:inline>
     (function () {
+      // 0. Light / Dark Theme Toggle
+      var themeBtn = document.getElementById('themeToggleBtn');
+      function syncThemeAria() {
+        if (!themeBtn) return;
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeBtn.setAttribute('aria-pressed', String(isDark));
+        themeBtn.setAttribute('title', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      syncThemeAria();
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('ailuras-theme', next);
+          } catch (e) {}
+          syncThemeAria();
+        });
+      }
+
       // 1. Copy Email
       var emailBtn = document.getElementById('copyEmailBtn');
       var emailLabel = document.getElementById('copyEmailLabel');
