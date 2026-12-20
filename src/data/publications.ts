@@ -157,6 +157,7 @@ export const publications: Publication[] = [
     categories: ['analysis'],
     tldr: 'Formalizes seven Java ExecutorService management misuse patterns via a resource-management model and implements PoolGuard for static detection of lifecycle and ThreadPoolExecutor configuration defects.',
     doi: 'https://doi.org/10.1145/3832783.3837508',
+    code: 'https://github.com/cuixiaoyiyi/PoolGuard',
     bibtex: `@inproceedings{cui2026poolguard,
   author    = {Baoquan Cui and Yucheng Qiu and Rui Han and Hang Gao and Jian Zhang},
   title     = {From Thread to Pool: Modeling and Static Detection of Thread Pool Misuses in Java Programs},
