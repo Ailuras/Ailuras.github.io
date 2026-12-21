@@ -1089,6 +1089,23 @@ mark {
   font-weight: 600;
 }
 
+.venue-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.vl-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 /* Filter Pill Bar */
 .filter-bar {
   display: flex;
@@ -1288,6 +1305,23 @@ mark {
   border-radius: 6px;
   background: var(--mint-soft);
   color: var(--mint-ink);
+}
+
+.oral-tag {
+  font-family: var(--font-display);
+  font-size: 0.71rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1.5px solid #d98e2b;
+  background: #ffefd0;
+  color: #8c5206;
+}
+
+[data-theme='dark'] .oral-tag {
+  background: #433219;
+  border-color: #dfa543;
+  color: #ffd98a;
 }
 
 .award-tag {

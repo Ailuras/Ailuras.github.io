@@ -1,4 +1,5 @@
 export type PubCategory = 'smt' | 'neuro-symbolic' | 'csp' | 'analysis';
+export type VenueDomain = 'se' | 'ai' | 'nlp' | 'journal';
 
 export interface Publication {
   id: string;
@@ -6,10 +7,12 @@ export interface Publication {
   venueShort: string;
   venueFull: string;
   venueType: 'conference' | 'journal' | 'preprint';
+  venueDomain: VenueDomain;
   ccf: 'A' | 'B' | 'C';
   title: string;
   authors: string[];
   role?: 'first' | 'co-first';
+  oral?: boolean;
   award?: string;
   primaryCategory: PubCategory;
   categories: PubCategory[];
@@ -27,6 +30,7 @@ export const publications: Publication[] = [
     venueShort: 'AAAI 2027',
     venueFull: 'Proceedings of the 41st AAAI Conference on Artificial Intelligence (AAAI-27), Main Technical Track',
     venueType: 'conference',
+    venueDomain: 'ai',
     ccf: 'A',
     title: 'TranSMT: Joint Semantic Reasoning for String Transformation Constraints',
     authors: [
@@ -56,6 +60,7 @@ export const publications: Publication[] = [
     venueShort: 'ISSTA 2026',
     venueFull: 'Proc. ACM Softw. Eng. (PACMSE), Vol. 3, ISSTA, pp. 2976–2995 (Article ISSTA130)',
     venueType: 'conference',
+    venueDomain: 'se',
     ccf: 'A',
     title: 'Solving String Split Constraints via Structural Relaxation',
     authors: [
@@ -90,6 +95,7 @@ export const publications: Publication[] = [
     venueShort: 'NeurIPS 2026',
     venueFull: 'Advances in Neural Information Processing Systems (NeurIPS)',
     venueType: 'conference',
+    venueDomain: 'ai',
     ccf: 'A',
     title: 'Verifiable LLM-Guided Focal SMT Solving for Quantified Arrays',
     authors: [
@@ -118,6 +124,7 @@ export const publications: Publication[] = [
     venueShort: 'FCS 2026',
     venueFull: 'Frontiers of Computer Science, Vol. 20, No. 8, Article 2008406',
     venueType: 'journal',
+    venueDomain: 'journal',
     ccf: 'B',
     title: 'AllDiff-LS: Solving Alldifferent Constraints with Efficient Local Search',
     authors: [
@@ -150,6 +157,7 @@ export const publications: Publication[] = [
     venueShort: 'ASE 2026',
     venueFull: 'IEEE/ACM International Conference on Automated Software Engineering (ASE)',
     venueType: 'conference',
+    venueDomain: 'se',
     ccf: 'A',
     title: 'From Thread to Pool: Modeling and Static Detection of Thread Pool Misuses in Java Programs',
     authors: ['Baoquan Cui', 'Yucheng Qiu', 'Rui Han', 'Hang Gao', 'Jian Zhang*'],
@@ -172,6 +180,7 @@ export const publications: Publication[] = [
     venueShort: 'EMNLP 2026',
     venueFull: 'Conference on Empirical Methods in Natural Language Processing (EMNLP), pp. 31626–31642',
     venueType: 'conference',
+    venueDomain: 'nlp',
     ccf: 'B',
     title: 'RIGOR: Atomic Semantic Normalization and Declarative Constraint Reasoning for Geometry Problem Solving',
     authors: [
@@ -203,6 +212,7 @@ export const publications: Publication[] = [
     venueShort: 'AAAI 2026',
     venueFull: 'Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 40, No. 17',
     venueType: 'conference',
+    venueDomain: 'ai',
     ccf: 'A',
     title: 'LLM-Guided Quantified SMT Solving over Uninterpreted Functions',
     authors: [
@@ -235,7 +245,9 @@ export const publications: Publication[] = [
     venueShort: 'AAAI 2025',
     venueFull: 'Proceedings of the AAAI Conference on Artificial Intelligence, Vol. 39, No. 11',
     venueType: 'conference',
+    venueDomain: 'ai',
     ccf: 'A',
+    oral: true,
     title: 'A Complete Algorithm for Optimization Modulo Nonlinear Real Arithmetic',
     authors: [
       'Fuqi Jia',
@@ -265,6 +277,7 @@ export const publications: Publication[] = [
     venueShort: 'ASE 2023',
     venueFull: '38th IEEE/ACM International Conference on Automated Software Engineering (ASE)',
     venueType: 'conference',
+    venueDomain: 'se',
     ccf: 'A',
     title: 'PSMT: Satisfiability Modulo Theories Meets Probability Distribution',
     authors: [
@@ -297,6 +310,7 @@ export const publications: Publication[] = [
     venueShort: 'ISSTA 2023',
     venueFull: '32nd ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)',
     venueType: 'conference',
+    venueDomain: 'se',
     ccf: 'A',
     title: 'Improving Bit-Blasting for Nonlinear Integer Constraints',
     authors: [
@@ -327,6 +341,7 @@ export const publications: Publication[] = [
     venueShort: 'ASE 2023',
     venueFull: '38th IEEE/ACM International Conference on Automated Software Engineering (ASE)',
     venueType: 'conference',
+    venueDomain: 'se',
     ccf: 'A',
     title: 'NRAgo: Solving SMT(NRA) Formulas with Gradient-based Optimization',
     authors: [
@@ -358,6 +373,7 @@ export const publications: Publication[] = [
     venueShort: 'PRICAI 2023',
     venueFull: 'Pacific Rim International Conference on Artificial Intelligence (PRICAI), LNAI 14326, pp. 410–422',
     venueType: 'conference',
+    venueDomain: 'ai',
     ccf: 'C',
     title: 'Investigating the Existence of Holey Latin Squares via Satisfiability Testing',
     authors: [

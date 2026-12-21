@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
-import { publications, type PubCategory } from '../data/publications';
+import { publications, type PubCategory, type VenueDomain } from '../data/publications';
 
 const totalPubs = publications.length;
 const ccfACount = publications.filter((p) => p.ccf === 'A').length;
@@ -30,6 +30,17 @@ const topicMeta: Record<
 };
 
 const topicOrder: PubCategory[] = ['smt', 'csp', 'neuro-symbolic', 'analysis'];
+
+const venueDomainMeta: Record<
+  VenueDomain,
+  { label: string; title: string; color: string; tone: string }
+> = {
+  se: { label: 'SE', title: 'Software Engineering Conference', color: '#8fbce8', tone: 'blue' },
+  ai: { label: 'AI', title: 'Artificial Intelligence Conference', color: '#f3a8ba', tone: 'pink' },
+  nlp: { label: 'NLP', title: 'Natural Language Processing Conference', color: '#c3a9e6', tone: 'lavender' },
+  journal: { label: 'Journal', title: 'Peer-Reviewed Journal', color: '#9ed5b4', tone: 'mint' },
+};
+const venueDomainOrder: VenueDomain[] = ['se', 'ai', 'nlp', 'journal'];
 const topicCounts = topicOrder.map((key) => ({
   ...topicMeta[key],
   count: publications.filter((p) => p.primaryCategory === key).length,
@@ -467,6 +478,18 @@ const currentYear = new Date().getFullYear();
               <span class="count-pill" id="pubCountBadge">{totalPubs}</span>
             </div>
           </div>
+
+          <div class="venue-legend" aria-label="Venue color legend">
+            {venueDomainOrder.map((key) => {
+              const d = venueDomainMeta[key];
+              return (
+                <span class="vl-item" title={d.title}>
+                  <span class="v-dot" style={`background:${d.color}`} aria-hidden="true"></span>
+                  {d.label}
+                </span>
+              );
+            })}
+          </div>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filter publications">
@@ -489,7 +512,7 @@ const currentYear = new Date().getFullYear();
 
         <div class="pub-list">
           {publications.map((pub) => {
-            const topic = topicMeta[pub.primaryCategory];
+            const domain = venueDomainMeta[pub.venueDomain];
             const filterTokens = [
               'all',
               `ccf-${pub.ccf.toLowerCase()}`,
@@ -499,20 +522,21 @@ const currentYear = new Date().getFullYear();
 
             return (
               <article
-                class={`pub-item tone-${topic.tone}`}
+                class={`pub-item tone-${domain.tone}`}
                 id={`pub-${pub.id}`}
                 data-filters={filterTokens}
                 data-pub-toggle
               >
                 <div class="pub-top">
                   <div class="pub-badges">
-                    <span class={`venue-pill tone-${topic.tone}`}>
-                      <span class="v-dot" style={`background:${topic.color}`} aria-hidden="true"></span>
+                    <span class={`venue-pill tone-${domain.tone}`} title={domain.title}>
+                      <span class="v-dot" style={`background:${domain.color}`} aria-hidden="true"></span>
                       {pub.venueShort}
                     </span>
                     <span class={`ccf-tag ccf-${pub.ccf.toLowerCase()}`}>CCF-{pub.ccf}</span>
                     {pub.role === 'first' && <span class="role-tag">First Author</span>}
                     {pub.role === 'co-first' && <span class="role-tag">Co-First</span>}
+                    {pub.oral && <span class="oral-tag">Oral</span>}
                     {pub.award && <span class="award-tag">★ {pub.award}</span>}
                   </div>
 

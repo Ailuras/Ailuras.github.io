@@ -59,7 +59,7 @@ export const profile = {
     {
       date: '2026.11',
       badge: 'AAAI ’27',
-      tone: 'blue',
+      tone: 'pink',
       paperId: 'han2027transmt',
       title: 'TranSMT',
       summary: 'accepted to AAAI 2027 (Main Track) on joint semantic string transformations.',
@@ -67,7 +67,7 @@ export const profile = {
     {
       date: '2026.10',
       badge: 'ISSTA ’26',
-      tone: 'pink',
+      tone: 'blue',
       paperId: 'han2026splitsmt',
       title: 'SplitSMT',
       summary: 'published in PACMSE (ISSTA 2026) on string split relaxation.',
