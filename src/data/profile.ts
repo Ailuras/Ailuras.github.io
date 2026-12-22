@@ -31,6 +31,7 @@ export const profile = {
   handle: 'Ailuras',
   avatar: '/images/avatar-github.png',
   heroIllustration: '/images/ailuras-study.jpg',
+  heroIllustrationNight: '/images/ailuras-study-night.jpg',
   tagline: 'UCAS & ISCAS · Automated Reasoning',
   eyebrow: 'Ph.D. Candidate · ISCAS & UCAS',
   location: 'Beijing / Hangzhou, China',
